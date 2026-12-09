@@ -47,13 +47,14 @@ public class UsuarioCadastroTests
         Assert.True(_hasher.Conferir(SenhaValida, usuario.SenhaHash));
     }
 
-    // ---------- Regra: senha forte (8+ caracteres, letras, números e caracteres especiais) ----------
+    // ---------- Regra: senha forte (8+ caracteres, letras, números e caracteres especiais, sem espaços) ----------
 
     [Theory]
     [InlineData("Fia@202")]   // menos de 8 caracteres
     [InlineData("Fiap@abc")]  // sem número
     [InlineData("2026@123")]  // sem letra
     [InlineData("Tfsa2026")]  // sem caractere especial
+    [InlineData("Fiap 2026")] // com espaço (decisão da revisão do PR #1)
     public void Cadastrar_usuario_com_senha_fraca_deve_ser_recusado(string senhaFraca)
     {
         Assert.Throws<RegraDeNegocioException>(
