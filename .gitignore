@@ -1,0 +1,29 @@
+# Build e saídas do .NET
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+.idea/
+
+# Resultados de testes e cobertura
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+# NuGet
+*.nupkg
+packages/
+
+# Segredos e ambiente local
+.env
+appsettings.*.local.json
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

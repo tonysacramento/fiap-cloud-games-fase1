@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Camada de domínio: agregados, regras de negócio e eventos de domínio.
+       Não depende de nenhuma outra camada. -->
+
+</Project>

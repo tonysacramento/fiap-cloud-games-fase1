@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Camada de infraestrutura: banco de dados (EF Core), repositórios e geração do token JWT. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\FCG.Application\FCG.Application.csproj" />
+    <ProjectReference Include="..\FCG.Domain\FCG.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
