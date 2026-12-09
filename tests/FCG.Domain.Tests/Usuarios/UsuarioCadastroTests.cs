@@ -70,11 +70,4 @@ public class UsuarioCadastroTests
         Assert.Throws<RegraDeNegocioException>(
             () => Usuario.Cadastrar(NomeValido, emailInvalido, SenhaValida, _hasher));
     }
-
-    /// <summary>Hasher simples, só para testes. Nunca usar em produção.</summary>
-    private sealed class HasherDeSenhaFalso : IHasherDeSenha
-    {
-        public string GerarHash(string senha) => $"hash::{senha}";
-        public bool Conferir(string senha, string hash) => hash == GerarHash(senha);
-    }
 }
