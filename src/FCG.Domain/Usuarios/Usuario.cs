@@ -85,11 +85,12 @@ public class Usuario
             && senha.Length >= TamanhoMinimoSenha
             && senha.Any(char.IsLetter)
             && senha.Any(char.IsDigit)
-            && senha.Any(c => !char.IsLetterOrDigit(c));
+            && senha.Any(c => !char.IsLetterOrDigit(c))
+            && !senha.Any(char.IsWhiteSpace);
 
         if (!senhaForte)
             throw new RegraDeNegocioException(
-                "A senha deve ter no mínimo 8 caracteres, com letras, números e caracteres especiais.");
+                "A senha deve ter no mínimo 8 caracteres, com letras, números e caracteres especiais, e não pode conter espaços.");
     }
 
     /// <summary>
