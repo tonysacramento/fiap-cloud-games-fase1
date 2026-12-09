@@ -10,6 +10,7 @@ namespace FCG.Domain.Usuarios;
 public class Usuario
 {
     private const int TamanhoMinimoSenha = 8;
+    private const int MesesParaExclusao = 6;
 
     private static readonly Regex FormatoEmail =
         new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled);
@@ -90,4 +91,36 @@ public class Usuario
             throw new RegraDeNegocioException(
                 "A senha deve ter no mínimo 8 caracteres, com letras, números e caracteres especiais.");
     }
+
+    /// <summary>
+    /// Comando "Reativar Usuário".
+    /// Regra: só pode ser reativado se estiver inativo há menos de 6 meses.
+    /// </summary>
+    public void Reativar(DateTime hoje)
+    {
+        if (Situacao != Situacao.Inativo)
+            throw new RegraDeNegocioException("O usuário já está ativo.");
+
+        if (CompletouPrazoDeInatividade(hoje))
+            throw new RegraDeNegocioException(
+                "O usuário está inativo há 6 meses ou mais e não pode mais ser reativado.");
+
+        Situacao = Situacao.Ativo;
+        DataInativacao = null;
+    }
+
+    /// <summary>
+    /// Regra do comando "Excluir Usuário": só pode ser excluído se estiver inativo há 6 meses ou mais.
+    /// A remoção em si é feita pelo repositório, depois desta validação.
+    /// </summary>
+    public void ValidarExclusao(DateTime hoje)
+    {
+        if (Situacao != Situacao.Inativo || !CompletouPrazoDeInatividade(hoje))
+            throw new RegraDeNegocioException(
+                "Só pode ser excluído o usuário inativo há 6 meses ou mais.");
+    }
+
+    // No dia exato dos 6 meses o prazo já está completo (decisão do grupo).
+    private bool CompletouPrazoDeInatividade(DateTime hoje) =>
+        DataInativacao.HasValue && hoje >= DataInativacao.Value.AddMonths(MesesParaExclusao);
 }
