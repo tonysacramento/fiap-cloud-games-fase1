@@ -19,6 +19,8 @@ public class Usuario
     public string Email { get; private set; } = string.Empty;
     public string SenhaHash { get; private set; } = string.Empty;
     public Perfil Perfil { get; private set; }
+    public Situacao Situacao { get; private set; }
+    public DateTime? DataInativacao { get; private set; }
 
     // Construtor privado: um Usuário só nasce pelo método Cadastrar,
     // que garante que todas as regras foram conferidas.
@@ -39,8 +41,34 @@ public class Usuario
             Nome = nome,
             Email = email,
             SenhaHash = hasher.GerarHash(senha),
-            Perfil = Perfil.Usuario
+            Perfil = Perfil.Usuario,
+            Situacao = Situacao.Ativo
         };
+    }
+
+    /// <summary>
+    /// Comando "Promover Usuário a Administrador".
+    /// Regra: o usuário precisa estar ativo para ser promovido.
+    /// </summary>
+    public void Promover()
+    {
+        if (Situacao != Situacao.Ativo)
+            throw new RegraDeNegocioException("Só um usuário ativo pode ser promovido a administrador.");
+
+        Perfil = Perfil.Administrador;
+    }
+
+    /// <summary>
+    /// Comando "Inativar Usuário".
+    /// Regra: para inativar, o usuário deve estar ativo.
+    /// </summary>
+    public void Inativar(DateTime dataInativacao)
+    {
+        if (Situacao != Situacao.Ativo)
+            throw new RegraDeNegocioException("O usuário já está inativo.");
+
+        Situacao = Situacao.Inativo;
+        DataInativacao = dataInativacao;
     }
 
     private static void ValidarEmail(string email)
