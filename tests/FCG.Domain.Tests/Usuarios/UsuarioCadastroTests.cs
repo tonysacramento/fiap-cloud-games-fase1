@@ -54,7 +54,7 @@ public class UsuarioCadastroTests
     [InlineData("Fiap@abc")]  // sem número
     [InlineData("2026@123")]  // sem letra
     [InlineData("Tfsa2026")]  // sem caractere especial
-    [InlineData("Fiap 2026")] // com espaço (decisão da revisão do PR #1)
+    [InlineData("Fiap 2026")] // com espaço (decisão tomada na revisão do código)
     public void Cadastrar_usuario_com_senha_fraca_deve_ser_recusado(string senhaFraca)
     {
         Assert.Throws<RegraDeNegocioException>(
