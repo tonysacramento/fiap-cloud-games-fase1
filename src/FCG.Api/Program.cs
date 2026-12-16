@@ -1,3 +1,4 @@
+using FCG.Application;
 using FCG.Domain.Usuarios;
 using FCG.Infrastructure;
 using FCG.Infrastructure.Persistencia;
@@ -9,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AdicionarAplicacao();
 builder.Services.AdicionarInfraestrutura(builder.Configuration);
 
 var app = builder.Build();

@@ -1,0 +1,14 @@
+using FCG.Application.Usuarios;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace FCG.Application;
+
+/// <summary>Registra na API os casos de uso da camada Application.</summary>
+public static class InjecaoDeDependencia
+{
+    public static IServiceCollection AdicionarAplicacao(this IServiceCollection services)
+    {
+        services.AddScoped<CadastrarUsuarioCasoDeUso>();
+        return services;
+    }
+}
