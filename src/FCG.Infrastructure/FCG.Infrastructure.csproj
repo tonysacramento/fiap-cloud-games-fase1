@@ -1,10 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Camada de infraestrutura: banco de dados (EF Core), repositórios e geração do token JWT. -->
+  <!-- Camada de infraestrutura: banco de dados (EF Core), repositórios, hash de senha e JWT. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.11" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\FCG.Application\FCG.Application.csproj" />
     <ProjectReference Include="..\FCG.Domain\FCG.Domain.csproj" />
+  </ItemGroup>
+
+  <!-- Permite que o projeto de testes da Infra enxergue classes internas. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="FCG.Infrastructure.Tests" />
   </ItemGroup>
 
 </Project>

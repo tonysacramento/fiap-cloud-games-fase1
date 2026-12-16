@@ -17,6 +17,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FCG.Infrastructure", "src\F
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FCG.Domain.Tests", "tests\FCG.Domain.Tests\FCG.Domain.Tests.csproj", "{057D1D6B-C81F-436A-BCAD-199DE23A7C7A}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FCG.Infrastructure.Tests", "tests\FCG.Infrastructure.Tests\FCG.Infrastructure.Tests.csproj", "{F373FEAC-8E7A-4F9D-978D-6A3A50937C2A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,10 @@ Global
 		{057D1D6B-C81F-436A-BCAD-199DE23A7C7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{057D1D6B-C81F-436A-BCAD-199DE23A7C7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{057D1D6B-C81F-436A-BCAD-199DE23A7C7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F373FEAC-8E7A-4F9D-978D-6A3A50937C2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F373FEAC-8E7A-4F9D-978D-6A3A50937C2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F373FEAC-8E7A-4F9D-978D-6A3A50937C2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F373FEAC-8E7A-4F9D-978D-6A3A50937C2A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -53,5 +59,6 @@ Global
 		{FCFA81BC-CA5F-4CCE-81EA-78B725F63E70} = {52B84F33-28D3-4564-A667-62304A438345}
 		{A05A5BBD-DADB-495A-B900-EA3457EC2229} = {52B84F33-28D3-4564-A667-62304A438345}
 		{057D1D6B-C81F-436A-BCAD-199DE23A7C7A} = {5E63A713-EE18-4945-9477-DF7EE4A4AA10}
+		{F373FEAC-8E7A-4F9D-978D-6A3A50937C2A} = {5E63A713-EE18-4945-9477-DF7EE4A4AA10}
 	EndGlobalSection
 EndGlobal
