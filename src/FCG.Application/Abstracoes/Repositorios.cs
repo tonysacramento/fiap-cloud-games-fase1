@@ -9,6 +9,7 @@ namespace FCG.Application.Abstracoes;
 public interface IUsuarioRepositorio
 {
     Task<bool> EmailJaCadastradoAsync(string email);
+    Task<Usuario?> ObterPorEmailAsync(string email);
     void Adicionar(Usuario usuario);
 }
 
@@ -24,4 +25,13 @@ public interface IBibliotecaRepositorio
 public interface IUnidadeDeTrabalho
 {
     Task SalvarAsync();
+}
+
+/// <summary>
+/// Gera o token de acesso de um usuário autenticado.
+/// A Application só pede "um token"; a Infra sabe montar o JWT (biblioteca, chave e expiração).
+/// </summary>
+public interface IGeradorDeToken
+{
+    string Gerar(Usuario usuario);
 }
