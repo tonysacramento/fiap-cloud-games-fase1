@@ -2,8 +2,18 @@
 
   <!-- Camada de API: controllers, middleware, autenticação e Swagger. -->
 
+  <PropertyGroup>
+    <!-- Identifica o arquivo secrets.json deste projeto (fica fora do repositório, só no computador de quem roda). -->
+    <UserSecretsId>fcg-api-3fb191e6-9d8e-4b32-80b4-4bc740cd7303</UserSecretsId>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <!-- Necessário para o comando "dotnet ef migrations add". -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
