@@ -1,5 +1,7 @@
+using FCG.Application.Abstracoes;
 using FCG.Domain.Usuarios;
 using FCG.Infrastructure.Persistencia;
+using FCG.Infrastructure.Persistencia.Repositorios;
 using FCG.Infrastructure.Seguranca;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -17,6 +19,9 @@ public static class InjecaoDeDependencia
 
         services.AddDbContext<FcgDbContext>(opcoes => opcoes.UseSqlServer(conexao));
         services.AddSingleton<IHasherDeSenha, HasherDeSenhaPbkdf2>();
+        services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
+        services.AddScoped<IBibliotecaRepositorio, BibliotecaRepositorio>();
+        services.AddScoped<IUnidadeDeTrabalho, UnidadeDeTrabalho>();
         services.Configure<AdministradorInicialOptions>(
             configuration.GetSection(AdministradorInicialOptions.Secao));
 
