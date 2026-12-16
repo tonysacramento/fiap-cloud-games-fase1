@@ -9,10 +9,14 @@ namespace FCG.Application.Tests.Usuarios;
 internal sealed class UsuarioRepositorioFalso : IUsuarioRepositorio
 {
     public List<string> EmailsExistentes { get; } = new();
+    public List<Usuario> Existentes { get; } = new();
     public List<Usuario> Adicionados { get; } = new();
 
     public Task<bool> EmailJaCadastradoAsync(string email) =>
         Task.FromResult(EmailsExistentes.Contains(email, StringComparer.OrdinalIgnoreCase));
+
+    public Task<Usuario?> ObterPorEmailAsync(string email) =>
+        Task.FromResult(Existentes.FirstOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)));
 
     public void Adicionar(Usuario usuario) => Adicionados.Add(usuario);
 }
@@ -39,4 +43,9 @@ internal sealed class HasherDeSenhaFalso : IHasherDeSenha
 {
     public string GerarHash(string senha) => $"hash::{senha}";
     public bool Conferir(string senha, string hash) => hash == GerarHash(senha);
+}
+
+internal sealed class GeradorDeTokenFalso : IGeradorDeToken
+{
+    public string Gerar(Usuario usuario) => $"token-de::{usuario.Id}";
 }
