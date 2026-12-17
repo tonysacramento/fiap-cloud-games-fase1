@@ -9,6 +9,7 @@ public static class InjecaoDeDependencia
     public static IServiceCollection AdicionarAplicacao(this IServiceCollection services)
     {
         services.AddScoped<CadastrarUsuarioCasoDeUso>();
+        services.AddScoped<AutenticarUsuarioCasoDeUso>();
         return services;
     }
 }

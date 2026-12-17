@@ -22,6 +22,8 @@ public static class InjecaoDeDependencia
         services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
         services.AddScoped<IBibliotecaRepositorio, BibliotecaRepositorio>();
         services.AddScoped<IUnidadeDeTrabalho, UnidadeDeTrabalho>();
+        services.AddSingleton<IGeradorDeToken, GeradorDeTokenJwt>();
+        services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.Secao));
         services.Configure<AdministradorInicialOptions>(
             configuration.GetSection(AdministradorInicialOptions.Secao));
 

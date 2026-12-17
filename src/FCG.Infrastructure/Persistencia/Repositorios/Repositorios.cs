@@ -15,6 +15,9 @@ internal class UsuarioRepositorio : IUsuarioRepositorio
     public Task<bool> EmailJaCadastradoAsync(string email) =>
         _banco.Usuarios.AnyAsync(u => u.Email == email);
 
+    public Task<Usuario?> ObterPorEmailAsync(string email) =>
+        _banco.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
+
     public void Adicionar(Usuario usuario) => _banco.Usuarios.Add(usuario);
 }
 
