@@ -1,4 +1,5 @@
 using FCG.Domain.Bibliotecas;
+using FCG.Domain.Jogos;
 using FCG.Domain.Usuarios;
 
 namespace FCG.Application.Abstracoes;
@@ -16,6 +17,13 @@ public interface IUsuarioRepositorio
 public interface IBibliotecaRepositorio
 {
     void Adicionar(Biblioteca biblioteca);
+}
+
+public interface IJogoRepositorio
+{
+    /// <summary>Não diferencia maiúsculas de minúsculas: "zelda" e "Zelda" são o mesmo jogo.</summary>
+    Task<bool> NomeJaCadastradoAsync(string nome);
+    void Adicionar(Jogo jogo);
 }
 
 /// <summary>

@@ -22,6 +22,10 @@ public class Jogo
     /// </summary>
     public static Jogo Cadastrar(string nome, decimal preco)
     {
+        // Nome vazio ou só com espaços não identifica jogo nenhum na loja.
+        if (string.IsNullOrWhiteSpace(nome))
+            throw new RegraDeNegocioException("O nome do jogo não pode ser vazio.");
+
         // Jogos gratuitos (R$ 0,00) são permitidos: por isso "menor que zero", e não "menor ou igual".
         if (preco < 0)
             throw new RegraDeNegocioException("O preço do jogo não pode ser negativo.");
@@ -29,7 +33,7 @@ public class Jogo
         return new Jogo
         {
             Id = Guid.NewGuid(),
-            Nome = nome,
+            Nome = nome.Trim(), // " Zelda " é gravado como "Zelda"
             Preco = preco
         };
     }

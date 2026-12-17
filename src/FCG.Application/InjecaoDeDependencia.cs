@@ -1,3 +1,4 @@
+using FCG.Application.Jogos;
 using FCG.Application.Usuarios;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -10,6 +11,7 @@ public static class InjecaoDeDependencia
     {
         services.AddScoped<CadastrarUsuarioCasoDeUso>();
         services.AddScoped<AutenticarUsuarioCasoDeUso>();
+        services.AddScoped<CadastrarJogoCasoDeUso>();
         return services;
     }
 }
