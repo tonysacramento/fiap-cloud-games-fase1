@@ -1,5 +1,6 @@
 using FCG.Application.Abstracoes;
 using FCG.Domain.Bibliotecas;
+using FCG.Domain.Jogos;
 using FCG.Domain.Usuarios;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +28,19 @@ internal class BibliotecaRepositorio : IBibliotecaRepositorio
     public BibliotecaRepositorio(FcgDbContext banco) => _banco = banco;
 
     public void Adicionar(Biblioteca biblioteca) => _banco.Bibliotecas.Add(biblioteca);
+}
+
+internal class JogoRepositorio : IJogoRepositorio
+{
+    private readonly FcgDbContext _banco;
+    public JogoRepositorio(FcgDbContext banco) => _banco = banco;
+
+    // O SQL Server compara texto sem diferenciar maiúsculas (collation padrão "CI"),
+    // e o índice único do nome é a segunda camada de proteção.
+    public Task<bool> NomeJaCadastradoAsync(string nome) =>
+        _banco.Jogos.AnyAsync(j => j.Nome == nome);
+
+    public void Adicionar(Jogo jogo) => _banco.Jogos.Add(jogo);
 }
 
 internal class UnidadeDeTrabalho : IUnidadeDeTrabalho

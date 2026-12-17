@@ -1,0 +1,19 @@
+using FCG.Application.Abstracoes;
+using FCG.Domain.Jogos;
+
+namespace FCG.Application.Tests.Jogos;
+
+/// <summary>
+/// Repositório de jogos "de mentira", em memória.
+/// Compara nomes sem diferenciar maiúsculas de minúsculas, como o SQL Server faz por padrão.
+/// </summary>
+internal sealed class JogoRepositorioFalso : IJogoRepositorio
+{
+    public List<string> NomesExistentes { get; } = new();
+    public List<Jogo> Adicionados { get; } = new();
+
+    public Task<bool> NomeJaCadastradoAsync(string nome) =>
+        Task.FromResult(NomesExistentes.Contains(nome, StringComparer.OrdinalIgnoreCase));
+
+    public void Adicionar(Jogo jogo) => Adicionados.Add(jogo);
+}
