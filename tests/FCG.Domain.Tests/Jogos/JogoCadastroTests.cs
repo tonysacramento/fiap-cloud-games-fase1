@@ -8,6 +8,7 @@ namespace FCG.Domain.Tests.Jogos;
 /// Regras do Event Storming do Fluxo 2:
 ///  - preço nunca negativo (jogos gratuitos, R$ 0,00, são permitidos: decisão do grupo)
 ///  - nome único: depende do banco, será testado no caso de uso da Application (Sprint 2)
+///  - nome nunca vazio (nem só espaços) e gravado sem espaços nas pontas (regra descoberta na Sprint 2)
 /// </summary>
 public class JogoCadastroTests
 {
@@ -35,5 +36,23 @@ public class JogoCadastroTests
     {
         Assert.Throws<RegraDeNegocioException>(
             () => Jogo.Cadastrar("FIAP Quest", (decimal)precoNegativo));
+    }
+
+    [Theory]
+    [InlineData("")]     // nome vazio
+    [InlineData("   ")]  // só espaços também conta como vazio
+    public void Cadastrar_jogo_com_nome_vazio_deve_ser_recusado(string nomeVazio)
+    {
+        var erro = Assert.Throws<RegraDeNegocioException>(() => Jogo.Cadastrar(nomeVazio, 49.90m));
+
+        Assert.Equal("O nome do jogo não pode ser vazio.", erro.Message);
+    }
+
+    [Fact]
+    public void Cadastrar_jogo_com_espacos_nas_pontas_deve_gravar_o_nome_limpo()
+    {
+        var jogo = Jogo.Cadastrar(" Zelda ", 49.90m);
+
+        Assert.Equal("Zelda", jogo.Nome);
     }
 }
