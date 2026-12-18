@@ -109,6 +109,10 @@ static async Task PrepararBancoAsync(WebApplication app)
     var logger = servicos.GetRequiredService<ILogger<Program>>();
     var banco = servicos.GetRequiredService<FcgDbContext>();
 
+    // Nos testes de integração o banco é em memória: sem migrations nem seed.
+    if (!banco.Database.IsRelational())
+        return;
+
     if (!banco.Database.GetMigrations().Any())
     {
         logger.LogWarning("Nenhuma migration encontrada. Gere a primeira com: dotnet ef migrations add Inicial");
