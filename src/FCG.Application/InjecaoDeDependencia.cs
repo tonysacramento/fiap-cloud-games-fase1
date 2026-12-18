@@ -17,6 +17,7 @@ public static class InjecaoDeDependencia
         services.AddScoped<CriarPromocaoCasoDeUso>();
         services.AddScoped<AdquirirJogoCasoDeUso>();
         services.AddScoped<ConsultarCatalogoCasoDeUso>();
+        services.AddScoped<ConsultarMinhaBibliotecaCasoDeUso>();
         return services;
     }
 }

@@ -27,6 +27,7 @@ public interface IJogoRepositorio
     Task<bool> NomeJaCadastradoAsync(string nome);
     Task<bool> ExisteAsync(Guid jogoId);
     Task<IReadOnlyList<Jogo>> ListarAsync();
+    Task<IReadOnlyList<Jogo>> ListarPorIdsAsync(IReadOnlyCollection<Guid> jogoIds);
     void Adicionar(Jogo jogo);
 }
 

@@ -16,6 +16,9 @@ internal sealed class JogoRepositorioFalso : IJogoRepositorio
 
     public Task<IReadOnlyList<Jogo>> ListarAsync() => Task.FromResult<IReadOnlyList<Jogo>>(Cadastrados);
 
+    public Task<IReadOnlyList<Jogo>> ListarPorIdsAsync(IReadOnlyCollection<Guid> jogoIds) =>
+        Task.FromResult<IReadOnlyList<Jogo>>(Cadastrados.Where(j => jogoIds.Contains(j.Id)).ToList());
+
     public Task<bool> NomeJaCadastradoAsync(string nome) =>
         Task.FromResult(NomesExistentes.Contains(nome, StringComparer.OrdinalIgnoreCase));
 
