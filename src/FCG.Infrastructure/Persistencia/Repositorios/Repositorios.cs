@@ -53,10 +53,10 @@ internal class JogoRepositorio : IJogoRepositorio
     private readonly FcgDbContext _banco;
     public JogoRepositorio(FcgDbContext banco) => _banco = banco;
 
-    // O SQL Server compara texto sem diferenciar maiúsculas (collation padrão "CI"),
-    // e o índice único do nome é a segunda camada de proteção.
+    // A regra "zelda = Zelda" é explícita aqui (ToUpper), e não escondida na configuração do banco:
+    // assim ela vale em qualquer banco. O índice único do nome é a segunda camada de proteção.
     public Task<bool> NomeJaCadastradoAsync(string nome) =>
-        _banco.Jogos.AnyAsync(j => j.Nome == nome);
+        _banco.Jogos.AnyAsync(j => j.Nome.ToUpper() == nome.ToUpper());
 
     public Task<bool> ExisteAsync(Guid jogoId) => _banco.Jogos.AnyAsync(j => j.Id == jogoId);
 
