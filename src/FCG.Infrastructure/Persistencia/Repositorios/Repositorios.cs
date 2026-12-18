@@ -51,6 +51,9 @@ internal class JogoRepositorio : IJogoRepositorio
     public async Task<IReadOnlyList<Jogo>> ListarAsync() =>
         await _banco.Jogos.AsNoTracking().OrderBy(j => j.Nome).ToListAsync();
 
+    public async Task<IReadOnlyList<Jogo>> ListarPorIdsAsync(IReadOnlyCollection<Guid> jogoIds) =>
+        await _banco.Jogos.AsNoTracking().Where(j => jogoIds.Contains(j.Id)).ToListAsync();
+
     public void Adicionar(Jogo jogo) => _banco.Jogos.Add(jogo);
 }
 
