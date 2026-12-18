@@ -23,7 +23,11 @@ internal sealed class UsuarioRepositorioFalso : IUsuarioRepositorio
 
 internal sealed class BibliotecaRepositorioFalso : IBibliotecaRepositorio
 {
+    public List<Biblioteca> Existentes { get; } = new();
     public List<Biblioteca> Adicionadas { get; } = new();
+
+    public Task<Biblioteca?> ObterPorUsuarioAsync(Guid usuarioId) =>
+        Task.FromResult(Existentes.FirstOrDefault(b => b.UsuarioId == usuarioId));
 
     public void Adicionar(Biblioteca biblioteca) => Adicionadas.Add(biblioteca);
 }

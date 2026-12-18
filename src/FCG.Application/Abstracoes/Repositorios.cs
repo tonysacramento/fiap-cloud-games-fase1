@@ -17,6 +17,7 @@ public interface IUsuarioRepositorio
 
 public interface IBibliotecaRepositorio
 {
+    Task<Biblioteca?> ObterPorUsuarioAsync(Guid usuarioId);
     void Adicionar(Biblioteca biblioteca);
 }
 

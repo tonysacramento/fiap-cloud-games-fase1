@@ -28,6 +28,10 @@ internal class BibliotecaRepositorio : IBibliotecaRepositorio
     private readonly FcgDbContext _banco;
     public BibliotecaRepositorio(FcgDbContext banco) => _banco = banco;
 
+    // Os itens são "owned" (OwnsMany): o EF já os traz junto com a biblioteca.
+    public Task<Biblioteca?> ObterPorUsuarioAsync(Guid usuarioId) =>
+        _banco.Bibliotecas.FirstOrDefaultAsync(b => b.UsuarioId == usuarioId);
+
     public void Adicionar(Biblioteca biblioteca) => _banco.Bibliotecas.Add(biblioteca);
 }
 
