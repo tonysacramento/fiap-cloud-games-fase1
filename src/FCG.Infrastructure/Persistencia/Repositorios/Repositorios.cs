@@ -1,6 +1,7 @@
 using FCG.Application.Abstracoes;
 using FCG.Domain.Bibliotecas;
 using FCG.Domain.Jogos;
+using FCG.Domain.Promocoes;
 using FCG.Domain.Usuarios;
 using Microsoft.EntityFrameworkCore;
 
@@ -40,7 +41,20 @@ internal class JogoRepositorio : IJogoRepositorio
     public Task<bool> NomeJaCadastradoAsync(string nome) =>
         _banco.Jogos.AnyAsync(j => j.Nome == nome);
 
+    public Task<bool> ExisteAsync(Guid jogoId) => _banco.Jogos.AnyAsync(j => j.Id == jogoId);
+
     public void Adicionar(Jogo jogo) => _banco.Jogos.Add(jogo);
+}
+
+internal class PromocaoRepositorio : IPromocaoRepositorio
+{
+    private readonly FcgDbContext _banco;
+    public PromocaoRepositorio(FcgDbContext banco) => _banco = banco;
+
+    public async Task<IReadOnlyList<Promocao>> ListarPorJogoAsync(Guid jogoId) =>
+        await _banco.Promocoes.Where(p => p.JogoId == jogoId).ToListAsync();
+
+    public void Adicionar(Promocao promocao) => _banco.Promocoes.Add(promocao);
 }
 
 internal class UnidadeDeTrabalho : IUnidadeDeTrabalho

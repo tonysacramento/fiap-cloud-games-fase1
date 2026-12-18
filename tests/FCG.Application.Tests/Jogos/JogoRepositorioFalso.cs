@@ -10,10 +10,13 @@ namespace FCG.Application.Tests.Jogos;
 internal sealed class JogoRepositorioFalso : IJogoRepositorio
 {
     public List<string> NomesExistentes { get; } = new();
+    public List<Guid> IdsExistentes { get; } = new();
     public List<Jogo> Adicionados { get; } = new();
 
     public Task<bool> NomeJaCadastradoAsync(string nome) =>
         Task.FromResult(NomesExistentes.Contains(nome, StringComparer.OrdinalIgnoreCase));
+
+    public Task<bool> ExisteAsync(Guid jogoId) => Task.FromResult(IdsExistentes.Contains(jogoId));
 
     public void Adicionar(Jogo jogo) => Adicionados.Add(jogo);
 }

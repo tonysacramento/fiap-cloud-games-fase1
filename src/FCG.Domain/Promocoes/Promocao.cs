@@ -58,6 +58,12 @@ public class Promocao
     public bool EstaVigente(DateOnly data) => data >= Inicio && data <= Fim;
 
     /// <summary>
+    /// Regra "sem datas sobrepostas": duas promoções conflitam se tiverem pelo menos um dia em comum.
+    /// Fronteira: terminar em 31/12 e a outra começar em 31/12 conflita; começar em 01/01 não.
+    /// </summary>
+    public bool ConflitaCom(Promocao outra) => Inicio <= outra.Fim && outra.Inicio <= Fim;
+
+    /// <summary>
     /// Aplica o desconto sobre o preço do Jogo, arredondando para centavos.
     /// </summary>
     public decimal CalcularPrecoFinal(decimal precoDoJogo) =>
