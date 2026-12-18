@@ -20,4 +20,5 @@ internal sealed class RelogioFalso : IRelogio
 {
     public RelogioFalso(DateOnly hoje) => Hoje = hoje;
     public DateOnly Hoje { get; }
+    public DateTime Agora => Hoje.ToDateTime(new TimeOnly(10, 0));
 }
