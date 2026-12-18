@@ -12,13 +12,17 @@ public interface IUsuarioRepositorio
 {
     Task<bool> EmailJaCadastradoAsync(string email);
     Task<Usuario?> ObterPorEmailAsync(string email);
+    Task<Usuario?> ObterPorIdAsync(Guid usuarioId);
+    Task<IReadOnlyList<Usuario>> ListarInativosAsync();
     void Adicionar(Usuario usuario);
+    void Remover(Usuario usuario);
 }
 
 public interface IBibliotecaRepositorio
 {
     Task<Biblioteca?> ObterPorUsuarioAsync(Guid usuarioId);
     void Adicionar(Biblioteca biblioteca);
+    void Remover(Biblioteca biblioteca);
 }
 
 public interface IJogoRepositorio
