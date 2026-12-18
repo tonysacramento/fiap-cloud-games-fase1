@@ -6,4 +6,5 @@ namespace FCG.Infrastructure.Comum;
 internal class RelogioDoSistema : IRelogio
 {
     public DateOnly Hoje => DateOnly.FromDateTime(DateTime.Now);
+    public DateTime Agora => DateTime.Now;
 }

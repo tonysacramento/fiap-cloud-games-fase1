@@ -1,3 +1,4 @@
+using FCG.Application.Bibliotecas;
 using FCG.Application.Jogos;
 using FCG.Application.Promocoes;
 using FCG.Application.Usuarios;
@@ -14,6 +15,7 @@ public static class InjecaoDeDependencia
         services.AddScoped<AutenticarUsuarioCasoDeUso>();
         services.AddScoped<CadastrarJogoCasoDeUso>();
         services.AddScoped<CriarPromocaoCasoDeUso>();
+        services.AddScoped<AdquirirJogoCasoDeUso>();
         return services;
     }
 }

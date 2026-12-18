@@ -6,4 +6,5 @@ namespace FCG.Application.Abstracoes;
 public interface IRelogio
 {
     DateOnly Hoje { get; }
+    DateTime Agora { get; }
 }
