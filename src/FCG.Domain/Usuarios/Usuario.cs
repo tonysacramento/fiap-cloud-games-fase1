@@ -121,6 +121,9 @@ public class Usuario
                 "Só pode ser excluído o usuário inativo há 6 meses ou mais.");
     }
 
+    /// <summary>Dia a partir do qual o usuário inativo pode ser excluído (null se estiver ativo).</summary>
+    public DateTime? PodeSerExcluidoAPartirDe => DataInativacao?.AddMonths(MesesParaExclusao);
+
     // No dia exato dos 6 meses o prazo já está completo (decisão do grupo).
     private bool CompletouPrazoDeInatividade(DateTime hoje) =>
         DataInativacao.HasValue && hoje >= DataInativacao.Value.AddMonths(MesesParaExclusao);

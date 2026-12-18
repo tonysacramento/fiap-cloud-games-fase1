@@ -20,7 +20,18 @@ internal class UsuarioRepositorio : IUsuarioRepositorio
     public Task<Usuario?> ObterPorEmailAsync(string email) =>
         _banco.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
 
+    public Task<Usuario?> ObterPorIdAsync(Guid usuarioId) =>
+        _banco.Usuarios.FirstOrDefaultAsync(u => u.Id == usuarioId);
+
+    public async Task<IReadOnlyList<Usuario>> ListarInativosAsync() =>
+        await _banco.Usuarios.AsNoTracking()
+            .Where(u => u.Situacao == Situacao.Inativo)
+            .OrderBy(u => u.DataInativacao)
+            .ToListAsync();
+
     public void Adicionar(Usuario usuario) => _banco.Usuarios.Add(usuario);
+
+    public void Remover(Usuario usuario) => _banco.Usuarios.Remove(usuario);
 }
 
 internal class BibliotecaRepositorio : IBibliotecaRepositorio
@@ -33,6 +44,8 @@ internal class BibliotecaRepositorio : IBibliotecaRepositorio
         _banco.Bibliotecas.FirstOrDefaultAsync(b => b.UsuarioId == usuarioId);
 
     public void Adicionar(Biblioteca biblioteca) => _banco.Bibliotecas.Add(biblioteca);
+
+    public void Remover(Biblioteca biblioteca) => _banco.Bibliotecas.Remove(biblioteca);
 }
 
 internal class JogoRepositorio : IJogoRepositorio

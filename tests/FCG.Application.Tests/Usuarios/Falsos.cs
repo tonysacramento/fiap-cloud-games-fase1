@@ -19,6 +19,16 @@ internal sealed class UsuarioRepositorioFalso : IUsuarioRepositorio
         Task.FromResult(Existentes.FirstOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)));
 
     public void Adicionar(Usuario usuario) => Adicionados.Add(usuario);
+
+    public List<Usuario> Removidos { get; } = new();
+
+    public Task<Usuario?> ObterPorIdAsync(Guid usuarioId) =>
+        Task.FromResult(Existentes.FirstOrDefault(u => u.Id == usuarioId));
+
+    public Task<IReadOnlyList<Usuario>> ListarInativosAsync() =>
+        Task.FromResult<IReadOnlyList<Usuario>>(Existentes.Where(u => u.Situacao == Situacao.Inativo).ToList());
+
+    public void Remover(Usuario usuario) => Removidos.Add(usuario);
 }
 
 internal sealed class BibliotecaRepositorioFalso : IBibliotecaRepositorio
@@ -30,6 +40,10 @@ internal sealed class BibliotecaRepositorioFalso : IBibliotecaRepositorio
         Task.FromResult(Existentes.FirstOrDefault(b => b.UsuarioId == usuarioId));
 
     public void Adicionar(Biblioteca biblioteca) => Adicionadas.Add(biblioteca);
+
+    public List<Biblioteca> Removidas { get; } = new();
+
+    public void Remover(Biblioteca biblioteca) => Removidas.Add(biblioteca);
 }
 
 internal sealed class UnidadeDeTrabalhoFalsa : IUnidadeDeTrabalho
