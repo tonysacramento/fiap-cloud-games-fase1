@@ -47,6 +47,10 @@ internal class JogoRepositorio : IJogoRepositorio
 
     public Task<bool> ExisteAsync(Guid jogoId) => _banco.Jogos.AnyAsync(j => j.Id == jogoId);
 
+    // Leitura pura (Catálogo): AsNoTracking dispensa o EF de "ficar de olho" nesses objetos.
+    public async Task<IReadOnlyList<Jogo>> ListarAsync() =>
+        await _banco.Jogos.AsNoTracking().OrderBy(j => j.Nome).ToListAsync();
+
     public void Adicionar(Jogo jogo) => _banco.Jogos.Add(jogo);
 }
 
@@ -57,6 +61,9 @@ internal class PromocaoRepositorio : IPromocaoRepositorio
 
     public async Task<IReadOnlyList<Promocao>> ListarPorJogoAsync(Guid jogoId) =>
         await _banco.Promocoes.Where(p => p.JogoId == jogoId).ToListAsync();
+
+    public async Task<IReadOnlyList<Promocao>> ListarAsync() =>
+        await _banco.Promocoes.AsNoTracking().ToListAsync();
 
     public void Adicionar(Promocao promocao) => _banco.Promocoes.Add(promocao);
 }

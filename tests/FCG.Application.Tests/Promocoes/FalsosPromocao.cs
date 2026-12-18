@@ -12,6 +12,8 @@ internal sealed class PromocaoRepositorioFalso : IPromocaoRepositorio
     public Task<IReadOnlyList<Promocao>> ListarPorJogoAsync(Guid jogoId) =>
         Task.FromResult<IReadOnlyList<Promocao>>(Existentes.Where(p => p.JogoId == jogoId).ToList());
 
+    public Task<IReadOnlyList<Promocao>> ListarAsync() => Task.FromResult<IReadOnlyList<Promocao>>(Existentes);
+
     public void Adicionar(Promocao promocao) => Adicionadas.Add(promocao);
 }
 
