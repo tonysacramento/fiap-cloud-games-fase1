@@ -1,5 +1,6 @@
 using FCG.Application.Abstracoes;
 using FCG.Domain.Usuarios;
+using FCG.Infrastructure.Comum;
 using FCG.Infrastructure.Persistencia;
 using FCG.Infrastructure.Persistencia.Repositorios;
 using FCG.Infrastructure.Seguranca;
@@ -22,6 +23,8 @@ public static class InjecaoDeDependencia
         services.AddScoped<IUsuarioRepositorio, UsuarioRepositorio>();
         services.AddScoped<IBibliotecaRepositorio, BibliotecaRepositorio>();
         services.AddScoped<IJogoRepositorio, JogoRepositorio>();
+        services.AddScoped<IPromocaoRepositorio, PromocaoRepositorio>();
+        services.AddSingleton<IRelogio, RelogioDoSistema>();
         services.AddScoped<IUnidadeDeTrabalho, UnidadeDeTrabalho>();
         services.AddSingleton<IGeradorDeToken, GeradorDeTokenJwt>();
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.Secao));

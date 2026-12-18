@@ -1,5 +1,6 @@
 using FCG.Domain.Bibliotecas;
 using FCG.Domain.Jogos;
+using FCG.Domain.Promocoes;
 using FCG.Domain.Usuarios;
 
 namespace FCG.Application.Abstracoes;
@@ -23,7 +24,15 @@ public interface IJogoRepositorio
 {
     /// <summary>Não diferencia maiúsculas de minúsculas: "zelda" e "Zelda" são o mesmo jogo.</summary>
     Task<bool> NomeJaCadastradoAsync(string nome);
+    Task<bool> ExisteAsync(Guid jogoId);
     void Adicionar(Jogo jogo);
+}
+
+public interface IPromocaoRepositorio
+{
+    /// <summary>Devolve as promoções do jogo; quem decide se há conflito é o domínio (Promocao.ConflitaCom).</summary>
+    Task<IReadOnlyList<Promocao>> ListarPorJogoAsync(Guid jogoId);
+    void Adicionar(Promocao promocao);
 }
 
 /// <summary>
